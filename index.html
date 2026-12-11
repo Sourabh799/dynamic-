@@ -8,14 +8,7 @@
 
 </head>
 <link rel="stylesheet" href="style.css">
-<body>
-    <img
-  src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600"
-  alt="Beautiful green forest"
-  width="100%"
->
-
-
+<body class="login-page">
 <!-- HEADER -->
 <header>
 
@@ -61,10 +54,23 @@
 
             <div class="form-group">
                 <label>Password</label>
-                <input type="password"
-                       id="password"
-                       placeholder="Enter your password"
-                       required>
+                <div class="password-input-wrap">
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           required>
+                    <button type="button"
+                            class="password-toggle"
+                            id="passwordToggle"
+                            aria-label="Show password"
+                            title="Show password">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line class="eye-slash" x1="3" y1="3" x2="21" y2="21"></line>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <button type="submit" class="login-btn">

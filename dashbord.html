@@ -10,11 +10,12 @@
 <body>
 
 <!-- HEADER -->
-<header>
+<header class="dashboard-header">
 
     <div class="header-left">
         <div class="logo">🌿 Green Garden</div>
-        <button class="menu-btn" onclick="toggleMenu()">
+        <button class="menu-btn" id="menuButton" onclick="toggleMenu()"
+                aria-controls="sidebar" aria-expanded="false">
             ☰ Menu
         </button>
     </div>
@@ -59,145 +60,131 @@
 <div class="dashboard">
 
     <!-- LEFT SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar collapsed" id="sidebar">
 
-        <h3>MAIN MODULES</h3>
+        <h3>MEDIA LIBRARY</h3>
 
-        <div class="module active" onclick="selectModule(this,'Dashboard')">
-            <span class="module-icon">🏠</span>
-            <span class="module-name">Dashboard</span>
+        <div class="module active" onclick="selectModule(this,'Photos')">
+            <span class="module-icon">🖼️</span>
+            <span class="module-name">Photos</span>
         </div>
 
-        <div class="module" onclick="selectModule(this,'Base Data')">
+        <div class="module" onclick="selectModule(this,'Videos')">
+            <span class="module-icon">🎬</span>
+            <span class="module-name">Videos</span>
+        </div>
+
+        <div class="module" onclick="selectModule(this,'Music')">
+            <span class="module-icon">🎵</span>
+            <span class="module-name">Music</span>
+        </div>
+
+        <div class="module" onclick="selectModule(this,'Files / Documents')">
             <span class="module-icon">📁</span>
-            <span class="module-name">Base Data</span>
-        </div>
-
-        <div class="module" onclick="selectModule(this,'Sales')">
-            <span class="module-icon">🛒</span>
-            <span class="module-name">Sales</span>
-        </div>
-
-        <div class="module" onclick="selectModule(this,'Purchase')">
-            <span class="module-icon">📦</span>
-            <span class="module-name">Purchase</span>
-        </div>
-
-        <div class="module" onclick="selectModule(this,'Inventory')">
-            <span class="module-icon">🏬</span>
-            <span class="module-name">Inventory</span>
-        </div>
-
-        <div class="module" onclick="selectModule(this,'Production')">
-            <span class="module-icon">⚙️</span>
-            <span class="module-name">Production</span>
-        </div>
-
-        <div class="module" onclick="selectModule(this,'Finance')">
-            <span class="module-icon">💰</span>
-            <span class="module-name">Finance</span>
-        </div>
-
-        <div class="module" onclick="selectModule(this,'Export')">
-            <span class="module-icon">🚢</span>
-            <span class="module-name">Export</span>
-        </div>
-
-        <div class="module" onclick="selectModule(this,'Reports')">
-            <span class="module-icon">📊</span>
-            <span class="module-name">Reports</span>
-        </div>
-
-        <div class="module" onclick="selectModule(this,'Settings')">
-            <span class="module-icon">⚙️</span>
-            <span class="module-name">Settings</span>
+            <span class="module-name">Files / Documents</span>
         </div>
 
     </aside>
 
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <div class="welcome-section">
-            <h2 id="pageTitle">Welcome to Green Garden ERP 🌿</h2>
-            <p>Manage your business operations from one place.</p>
-        </div>
-
-        <!-- IMAGE SLIDER -->
-        <div class="slider">
-
-            <div class="slides">
-
-                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200"
-                alt="Beautiful garden">
-
-                <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1200"
-                alt="Green plants">
-
-                <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1200"
-                alt="Gardening">
-
-                <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1200"
-                alt="Nature garden">
-
-            </div>
-
-            <div class="slider-text">
-                <h2>Grow Your Business Naturally</h2>
-                <p>Smart Gardening & Business Management</p>
-            </div>
-
-        </div>
-
-
-        <!-- DASHBOARD CARDS -->
-        <h3 class="dashboard-title">Quick Access Modules</h3>
-
-        <div class="cards" id="dashboardCards">
-
-            <div class="card" onclick="selectModule(null,'Base Data')">
-                <div class="icon">📁</div>
-                <h3>Base Data</h3>
-                <p>Manage master information</p>
-            </div>
-
-            <div class="card" onclick="selectModule(null,'Sales')">
-                <div class="icon">🛒</div>
-                <h3>Sales</h3>
-                <p>Manage sales transactions</p>
-            </div>
-
-            <div class="card" onclick="selectModule(null,'Purchase')">
-                <div class="icon">📦</div>
-                <h3>Purchase</h3>
-                <p>Manage purchase activities</p>
-            </div>
-
-            <div class="card" onclick="selectModule(null,'Inventory')">
-                <div class="icon">🏬</div>
-                <h3>Inventory</h3>
-                <p>Manage stock and products</p>
-            </div>
-
-            <div class="card" onclick="selectModule(null,'Production')">
-                <div class="icon">⚙️</div>
-                <h3>Production</h3>
-                <p>Manage production process</p>
-            </div>
-
-            <div class="card" onclick="selectModule(null,'Finance')">
-                <div class="icon">💰</div>
-                <h3>Finance</h3>
-                <p>Manage financial activities</p>
-            </div>
-
-        </div>
-
+    <main class="main-content" aria-label="Dashboard content">
+        <div class="photo-gallery" id="uploadedPhotos" aria-label="Uploaded photos" hidden></div>
     </main>
 
 </div>
 
+<div class="photo-upload-modal" id="photoUploadModal" hidden>
+    <section class="photo-upload-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="photoUploadTitle">
+        <header class="photo-upload-header">
+            <h2 id="photoUploadTitle">Upload Photos</h2>
+            <button type="button" class="photo-upload-close" id="closePhotoUpload"
+                    aria-label="Close upload dialog">×</button>
+        </header>
+
+        <div class="photo-upload-content">
+            <div class="photo-dropzone" id="photoDropzone">
+                <input type="file" id="photoFiles" accept="image/*" multiple>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M13 34H10a7 7 0 0 1-.7-14A13 13 0 0 1 34 17a8 8 0 0 1 4 15h-3"></path>
+                    <path d="M24 39V25m-6 6 6-6 6 6"></path>
+                </svg>
+                <p>Drop photos to upload</p>
+                <span>or</span>
+                <button type="button" class="browse-photos-button" id="browsePhotos">
+                    browse
+                </button>
+                <div class="selected-photo-files" id="selectedPhotoFiles"
+                     aria-live="polite">No photos selected</div>
+            </div>
+
+            <div class="photo-upload-options">
+                <div class="photo-upload-tabs" role="tablist" aria-label="Upload settings">
+                    <button type="button" class="active" role="tab"
+                            aria-selected="true" data-upload-tab="options">Options</button>
+                    <button type="button" role="tab"
+                            aria-selected="false" data-upload-tab="description">Description</button>
+                    <button type="button" role="tab"
+                            aria-selected="false" data-upload-tab="advanced">Advanced</button>
+                </div>
+
+                <div class="photo-upload-panel" data-upload-panel="options">
+                    <label for="notifyEmail">Notify by email</label>
+                    <input type="text" id="notifyEmail" placeholder="Nobody">
+
+                    <div class="photo-upload-selects">
+                        <div>
+                            <label for="photoCategory">Category</label>
+                            <select id="photoCategory">
+                                <option>None</option>
+                                <option>Garden</option>
+                                <option>Plants</option>
+                                <option>Events</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="photoPrivacy">Privacy</label>
+                            <select id="photoPrivacy">
+                                <option>Private</option>
+                                <option>Everyone on project</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="upload-notice">Photos will be added to this browser only.</p>
+                    <label class="send-copy-option">
+                        <input type="checkbox" id="sendPhotoCopy">
+                        Send me a copy
+                    </label>
+                </div>
+
+                <div class="photo-upload-panel" data-upload-panel="description" hidden>
+                    <label for="photoDescription">Description</label>
+                    <textarea id="photoDescription" rows="5"
+                              placeholder="Add a description for these photos"></textarea>
+                </div>
+
+                <div class="photo-upload-panel" data-upload-panel="advanced" hidden>
+                    <label class="preserve-photo-option">
+                        <input type="checkbox" id="preservePhotoQuality" checked>
+                        Keep original photo quality
+                    </label>
+                    <p class="upload-notice">Photos are added without changing their original files.</p>
+                </div>
+
+                <div class="photo-upload-actions">
+                    <button type="button" class="upload-photos-submit" id="uploadPhotos"
+                            disabled>Upload Photos</button>
+                    <button type="button" class="cancel-photo-upload" id="cancelPhotoUpload">
+                        Cancel
+                    </button>
+                </div>
+                <p class="photo-upload-help">Choose one or more image files to continue.</p>
+            </div>
+        </div>
+    </section>
+</div>
 
 <!-- FOOTER -->
 <footer>

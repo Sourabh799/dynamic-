@@ -43,10 +43,12 @@ function startTimer() {
 
             alert("Your session has expired due to inactivity. Please login again.");
 
-            document.getElementById("loginForm").reset();
-
-            document.getElementById("message").textContent =
-                "Session expired. Please login again.";
+            const loginForm = document.getElementById("loginForm");
+            if (loginForm) {
+                loginForm.reset();
+                document.getElementById("message").textContent =
+                    "Session expired. Please login again.";
+            }
 
             resetTimer();
 
@@ -67,31 +69,33 @@ function startTimer() {
 });
 
 // LOGIN FUNCTION
-document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
+const loginForm = document.getElementById("loginForm");
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    let username = document.getElementById("username").value;
-    let password = document.getElementById("password").value;
+        let username = document.getElementById("username").value;
+        let password = document.getElementById("password").value;
 
-    if (username.trim() !== "" && password.trim() !== "") {
+        if (username.trim() !== "" && password.trim() !== "") {
 
-        document.getElementById("message").style.color = "green";
+            document.getElementById("message").style.color = "green";
 
-        document.getElementById("message").textContent =
-            "Login form submitted successfully!";
+            document.getElementById("message").textContent =
+                "Login form submitted successfully!";
 
-        resetTimer();
+            resetTimer();
 
-    } else {
+        } else {
 
-        document.getElementById("message").textContent =
-            "Please enter username and password.";
+            document.getElementById("message").textContent =
+                "Please enter username and password.";
 
-    }
+        }
 
-});
+    });
+}
 
 // OTHER BUTTONS
 function subscribe() {
@@ -123,6 +127,22 @@ function documentation(event) {
 }
 
 // INITIALIZE
+const passwordInput = document.getElementById("password");
+const passwordToggle = document.getElementById("passwordToggle");
+
+if (passwordInput && passwordToggle) {
+    passwordToggle.addEventListener("click", function() {
+        const showPassword = passwordInput.type === "password";
+        passwordInput.type = showPassword ? "text" : "password";
+        passwordToggle.classList.toggle("is-visible", showPassword);
+        passwordToggle.setAttribute(
+            "aria-label",
+            showPassword ? "Hide password" : "Show password"
+        );
+        passwordToggle.title = showPassword ? "Hide password" : "Show password";
+    });
+}
+
 updateTimer();
 startTimer();
 
@@ -164,47 +184,231 @@ const validUsername = "admin";
 const validPassword = "Admin@123";
 
 // LOGIN FUNCTION
-document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
+if (loginForm) {
+    loginForm.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
 
-    const message = document.getElementById("message");
+        const message = document.getElementById("message");
 
-    if (username === validUsername && password === validPassword) {
+        if (username === validUsername && password === validPassword) {
 
-        message.style.color = "green";
-        message.textContent = "Login successful! Redirecting...";
+            message.style.color = "green";
+            message.textContent = "Login successful! Redirecting...";
 
-        // Store demo login status
-        sessionStorage.setItem("isLoggedIn", "true");
-        sessionStorage.setItem("username", username);
+            // Store demo login status
+            sessionStorage.setItem("isLoggedIn", "true");
+            sessionStorage.setItem("username", username);
 
-        // Redirect to dashboard
-        setTimeout(function() {
-            window.location.href = "dashbord.html";
-        }, 1000);
+            // Redirect to dashboard
+            setTimeout(function() {
+                window.location.href = "dashbord.html";
+            }, 1000);
 
-    } else {
+        } else {
 
-        message.style.color = "red";
-        message.textContent = "Invalid username or password!";
+            message.style.color = "red";
+            message.textContent = "Invalid username or password!";
 
-    }
+        }
 
-});
+    });
+}
 
 // Dashboard.html
 
 
 
 /* SIDEBAR MENU */
+const sidebar = document.getElementById("sidebar");
+const menuButton = document.getElementById("menuButton");
+
 function toggleMenu() {
-    document.getElementById("sidebar")
-    .classList.toggle("collapsed");
+    if (!sidebar || !menuButton) return;
+    const isCollapsed = sidebar.classList.toggle("collapsed");
+    menuButton.setAttribute("aria-expanded", String(!isCollapsed));
+}
+
+function closeMenu() {
+    if (!sidebar || !menuButton) return;
+    sidebar.classList.add("collapsed");
+    menuButton.setAttribute("aria-expanded", "false");
+}
+
+if (sidebar && menuButton) {
+    document.addEventListener("click", function(event) {
+        if (!sidebar.contains(event.target) && !menuButton.contains(event.target)) {
+            closeMenu();
+        }
+    });
+
+    window.addEventListener("pageshow", closeMenu);
+}
+
+function selectModule(element, moduleName) {
+
+    document.querySelectorAll(".module")
+    .forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+    if (element) {
+        element.classList.add("active");
+    } else {
+        document.querySelectorAll(".module").forEach(function(item) {
+            if (item.innerText.includes(moduleName)) {
+                item.classList.add("active");
+            }
+        });
+    }
+
+    const pageTitle = document.getElementById("pageTitle");
+    if (pageTitle) {
+        pageTitle.textContent =
+            moduleName === "Dashboard"
+            ? "Welcome to Green Garden ERP 🌿"
+            : moduleName + " Module";
+    }
+
+    closeMenu();
+
+    if (moduleName === "Photos") {
+        openPhotoUpload();
+    }
+}
+
+const photoUploadModal = document.getElementById("photoUploadModal");
+const photoFilesInput = document.getElementById("photoFiles");
+const photoDropzone = document.getElementById("photoDropzone");
+const selectedPhotoFiles = document.getElementById("selectedPhotoFiles");
+const uploadPhotosButton = document.getElementById("uploadPhotos");
+const uploadedPhotos = document.getElementById("uploadedPhotos");
+const closePhotoUploadButton = document.getElementById("closePhotoUpload");
+const cancelPhotoUploadButton = document.getElementById("cancelPhotoUpload");
+
+let photosToUpload = [];
+
+function openPhotoUpload() {
+    if (!photoUploadModal) return;
+
+    document.querySelectorAll("[data-upload-tab]").forEach(function(tab) {
+        const isOptionsTab = tab.dataset.uploadTab === "options";
+        tab.classList.toggle("active", isOptionsTab);
+        tab.setAttribute("aria-selected", String(isOptionsTab));
+    });
+    document.querySelectorAll("[data-upload-panel]").forEach(function(panel) {
+        panel.hidden = panel.dataset.uploadPanel !== "options";
+    });
+
+    photoUploadModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("browsePhotos").focus();
+}
+
+function closePhotoUpload() {
+    if (!photoUploadModal) return;
+
+    photoUploadModal.hidden = true;
+    document.body.style.overflow = "";
+    photosToUpload = [];
+    photoFilesInput.value = "";
+    selectedPhotoFiles.textContent = "No photos selected";
+    uploadPhotosButton.disabled = true;
+    document.getElementById("menuButton").focus();
+}
+
+function setPhotosToUpload(files) {
+    photosToUpload = Array.from(files).filter(function(file) {
+        return file.type.startsWith("image/");
+    });
+
+    selectedPhotoFiles.textContent = photosToUpload.length
+        ? photosToUpload.map(function(file) { return file.name; }).join(", ")
+        : "No photos selected";
+    uploadPhotosButton.disabled = photosToUpload.length === 0;
+}
+
+if (photoUploadModal && photoFilesInput && photoDropzone && uploadPhotosButton && uploadedPhotos) {
+    document.getElementById("browsePhotos").addEventListener("click", function() {
+        photoFilesInput.click();
+    });
+
+    photoFilesInput.addEventListener("change", function() {
+        setPhotosToUpload(photoFilesInput.files);
+    });
+
+    photoDropzone.addEventListener("dragover", function(event) {
+        event.preventDefault();
+        photoDropzone.classList.add("dragging");
+    });
+
+    photoDropzone.addEventListener("dragleave", function(event) {
+        if (!photoDropzone.contains(event.relatedTarget)) {
+            photoDropzone.classList.remove("dragging");
+        }
+    });
+
+    photoDropzone.addEventListener("drop", function(event) {
+        event.preventDefault();
+        photoDropzone.classList.remove("dragging");
+        setPhotosToUpload(event.dataTransfer.files);
+    });
+
+    uploadPhotosButton.addEventListener("click", function() {
+        if (photosToUpload.length === 0) return;
+
+        photosToUpload.forEach(function(file) {
+            const photo = document.createElement("figure");
+            photo.className = "uploaded-photo";
+
+            const image = document.createElement("img");
+            image.src = URL.createObjectURL(file);
+            image.alt = file.name;
+
+            const caption = document.createElement("figcaption");
+            caption.textContent = file.name;
+
+            photo.append(image, caption);
+            uploadedPhotos.appendChild(photo);
+        });
+
+        uploadedPhotos.hidden = false;
+        closePhotoUpload();
+    });
+
+    closePhotoUploadButton.addEventListener("click", closePhotoUpload);
+    cancelPhotoUploadButton.addEventListener("click", closePhotoUpload);
+
+    photoUploadModal.addEventListener("click", function(event) {
+        if (event.target === photoUploadModal) {
+            closePhotoUpload();
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape" && !photoUploadModal.hidden) {
+            closePhotoUpload();
+        }
+    });
+
+    document.querySelectorAll("[data-upload-tab]").forEach(function(tab) {
+        tab.addEventListener("click", function() {
+            const activePanel = tab.dataset.uploadTab;
+
+            document.querySelectorAll("[data-upload-tab]").forEach(function(item) {
+                const isActive = item === tab;
+                item.classList.toggle("active", isActive);
+                item.setAttribute("aria-selected", String(isActive));
+            });
+
+            document.querySelectorAll("[data-upload-panel]").forEach(function(panel) {
+                panel.hidden = panel.dataset.uploadPanel !== activePanel;
+            });
+        });
+    });
 }
 
 
@@ -279,32 +483,6 @@ function logout() {
         window.location.href = "index.html";
 
     }
-
-}
-
-
-/* MODULE SELECTION */
-function selectModule(element, moduleName) {
-
-    document.querySelectorAll(".module")
-    .forEach(function(item) {
-        item.classList.remove("active");
-    });
-
-    if (element) {
-        element.classList.add("active");
-    } else {
-        document.querySelectorAll(".module").forEach(function(item) {
-            if (item.innerText.includes(moduleName)) {
-                item.classList.add("active");
-            }
-        });
-    }
-
-    document.getElementById("pageTitle").textContent =
-        moduleName === "Dashboard"
-        ? "Welcome to Green Garden ERP 🌿"
-        : moduleName + " Module";
 
 }
 
