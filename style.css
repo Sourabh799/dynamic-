@@ -15,6 +15,20 @@ body {
     flex-direction: column;
 }
 
+ img {
+    margin: 0;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(rgba(0, 40, 0, 0.35),
+                      rgba(0, 30, 0, 0.45)),
+      url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
 /* HEADER */
 header {
     height: 75px;
@@ -466,6 +480,7 @@ header {
     width: 400%;
     height: 100%;
     animation: slide 20s infinite;
+    position: inherit;
 }
 
 .slides img {
