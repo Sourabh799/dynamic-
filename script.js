@@ -1,5 +1,7 @@
 // SESSION TIMER SETTINGS
-const SESSION_TIME = 10 * 60;
+const SESSION_TIME = window.matchMedia("(max-width: 650px)").matches
+    ? 30 * 60
+    : 10 * 60;
 let remainingTime = SESSION_TIME;
 let timerInterval;
 
@@ -48,9 +50,11 @@ function startTimer() {
                 loginForm.reset();
                 document.getElementById("message").textContent =
                     "Session expired. Please login again.";
+                resetTimer();
+                startTimer();
+            } else {
+                window.location.href = "index.html";
             }
-
-            resetTimer();
 
         }
 
@@ -220,7 +224,62 @@ if (loginForm) {
 
 // Dashboard.html
 
+/* HERO SLIDER */
+const heroSlider = document.getElementById("heroSlider");
 
+if (heroSlider) {
+    const heroSlides = Array.from(heroSlider.querySelectorAll(".hero-slide"));
+    const heroDots = Array.from(heroSlider.querySelectorAll(".hero-slider-dots button"));
+    let activeHeroSlide = 0;
+    let heroSliderInterval;
+
+    function showHeroSlide(index) {
+        activeHeroSlide = (index + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach(function(slide, slideIndex) {
+            const isActive = slideIndex === activeHeroSlide;
+            slide.hidden = !isActive;
+            slide.setAttribute("aria-hidden", String(!isActive));
+            heroDots[slideIndex].classList.toggle("active", isActive);
+            if (isActive) {
+                heroDots[slideIndex].setAttribute("aria-current", "true");
+            } else {
+                heroDots[slideIndex].removeAttribute("aria-current");
+            }
+        });
+    }
+
+    function startHeroSlider() {
+        clearInterval(heroSliderInterval);
+        heroSliderInterval = setInterval(function() {
+            showHeroSlide(activeHeroSlide + 1);
+        }, 10000);
+    }
+
+    heroSlider.querySelector(".hero-slider-previous").addEventListener("click", function() {
+        showHeroSlide(activeHeroSlide - 1);
+        startHeroSlider();
+    });
+
+    heroSlider.querySelector(".hero-slider-next").addEventListener("click", function() {
+        showHeroSlide(activeHeroSlide + 1);
+        startHeroSlider();
+    });
+
+    heroDots.forEach(function(dot, index) {
+        dot.addEventListener("click", function() {
+            showHeroSlide(index);
+            startHeroSlider();
+        });
+    });
+
+    heroSlider.addEventListener("mouseenter", function() {
+        clearInterval(heroSliderInterval);
+    });
+
+    heroSlider.addEventListener("mouseleave", startHeroSlider);
+    showHeroSlide(0);
+    startHeroSlider();
+}
 
 /* SIDEBAR MENU */
 const sidebar = document.getElementById("sidebar");
@@ -277,10 +336,16 @@ function selectModule(element, moduleName) {
 
     if (moduleName === "Photos") {
         openPhotoUpload();
+    } else if (moduleName === "Videos" && videoFilesInput) {
+        videoFilesInput.click();
+    } else if (moduleName === "Music" && musicFilesInput) {
+        musicFilesInput.click();
     }
 }
 
 const photoUploadModal = document.getElementById("photoUploadModal");
+const videoFilesInput = document.getElementById("videoFilesInput");
+const musicFilesInput = document.getElementById("musicFilesInput");
 const photoFilesInput = document.getElementById("photoFiles");
 const photoDropzone = document.getElementById("photoDropzone");
 const selectedPhotoFiles = document.getElementById("selectedPhotoFiles");
@@ -288,8 +353,52 @@ const uploadPhotosButton = document.getElementById("uploadPhotos");
 const uploadedPhotos = document.getElementById("uploadedPhotos");
 const closePhotoUploadButton = document.getElementById("closePhotoUpload");
 const cancelPhotoUploadButton = document.getElementById("cancelPhotoUpload");
+const photosCount = document.getElementById("photosCount");
+const latestPhotoName = document.getElementById("latestPhotoName");
+const videosCount = document.getElementById("videosCount");
+const latestVideoName = document.getElementById("latestVideoName");
+const musicCount = document.getElementById("musicCount");
+const latestMusicName = document.getElementById("latestMusicName");
 
 let photosToUpload = [];
+const uploadedMediaCounts = { video: 0, audio: 0 };
+
+function updateMediaSummary(input, mediaType, countElement, latestNameElement) {
+    const selectedFiles = Array.from(input.files).filter(function(file) {
+        return file.type.startsWith(mediaType + "/");
+    });
+
+    if (selectedFiles.length === 0) return;
+
+    uploadedMediaCounts[mediaType] += selectedFiles.length;
+    const count = uploadedMediaCounts[mediaType];
+    const latestFileName = selectedFiles[selectedFiles.length - 1].name;
+    const countLabel = mediaType === "video"
+        ? count + " video" + (count === 1 ? "" : "s") + " uploaded"
+        : count + " music file" + (count === 1 ? "" : "s") + " uploaded";
+    const styledCountLabel = mediaType === "video"
+        ? count + (count === 1 ? " 𝓿𝓲𝓭𝓮𝓸" : " 𝓿𝓲𝓭𝓮𝓸𝓼") + " 𝓾𝓹𝓵𝓸𝓪𝓭𝓮𝓭"
+        : count + (count === 1 ? " 𝓶𝓾𝓼𝓲𝓬 𝓯𝓲𝓵𝓮" : " 𝓶𝓾𝓼𝓲𝓬 𝓯𝓲𝓵𝓮𝓼") +
+            " 𝓾𝓹𝓵𝓸𝓪𝓭𝓮𝓭";
+
+    countElement.textContent = styledCountLabel;
+    countElement.setAttribute("aria-label", countLabel);
+    latestNameElement.textContent = latestFileName;
+    latestNameElement.setAttribute("aria-label", latestFileName);
+    input.value = "";
+}
+
+if (videoFilesInput && videosCount && latestVideoName) {
+    videoFilesInput.addEventListener("change", function() {
+        updateMediaSummary(videoFilesInput, "video", videosCount, latestVideoName);
+    });
+}
+
+if (musicFilesInput && musicCount && latestMusicName) {
+    musicFilesInput.addEventListener("change", function() {
+        updateMediaSummary(musicFilesInput, "audio", musicCount, latestMusicName);
+    });
+}
 
 function openPhotoUpload() {
     if (!photoUploadModal) return;
@@ -360,6 +469,8 @@ if (photoUploadModal && photoFilesInput && photoDropzone && uploadPhotosButton &
     uploadPhotosButton.addEventListener("click", function() {
         if (photosToUpload.length === 0) return;
 
+        let latestFileName;
+
         photosToUpload.forEach(function(file) {
             const photo = document.createElement("figure");
             photo.className = "uploaded-photo";
@@ -367,6 +478,7 @@ if (photoUploadModal && photoFilesInput && photoDropzone && uploadPhotosButton &
             const image = document.createElement("img");
             image.src = URL.createObjectURL(file);
             image.alt = file.name;
+            latestFileName = file.name;
 
             const caption = document.createElement("figcaption");
             caption.textContent = file.name;
@@ -375,6 +487,17 @@ if (photoUploadModal && photoFilesInput && photoDropzone && uploadPhotosButton &
             uploadedPhotos.appendChild(photo);
         });
 
+        const uploadedPhotoCount = uploadedPhotos.children.length;
+        const photoWord = uploadedPhotoCount === 1 ? "𝓹𝓱𝓸𝓽𝓸" : "𝓹𝓱𝓸𝓽𝓸𝓼";
+        photosCount.textContent =
+            uploadedPhotoCount + " " + photoWord + " 𝓾𝓹𝓵𝓸𝓪𝓭𝓮𝓭";
+        photosCount.setAttribute(
+            "aria-label",
+            uploadedPhotoCount + " photo" +
+                (uploadedPhotoCount === 1 ? "" : "s") + " uploaded"
+        );
+        latestPhotoName.textContent = latestFileName;
+        latestPhotoName.setAttribute("aria-label", latestFileName);
         uploadedPhotos.hidden = false;
         closePhotoUpload();
     });
@@ -554,59 +677,3 @@ document.querySelectorAll(".modal").forEach(function(modal) {
 });
 
 
-/* SESSION TIMER */
-
-
-
-function updateTimer() {
-
-    let h = Math.floor(remainingTime / 3600);
-    let m = Math.floor((remainingTime % 3600) / 60);
-    let s = remainingTime % 60;
-
-    document.getElementById("timer").textContent =
-        String(h).padStart(2,"0") + ":" +
-        String(m).padStart(2,"0") + ":" +
-        String(s).padStart(2,"0");
-
-}
-
-function resetTimer() {
-
-    remainingTime = SESSION_TIME;
-    updateTimer();
-
-}
-
-function startTimer() {
-
-    timerInterval = setInterval(function() {
-
-        if (remainingTime > 0) {
-
-            remainingTime--;
-            updateTimer();
-
-        } else {
-
-            clearInterval(timerInterval);
-
-            alert("Your session has expired. Please login again.");
-
-            window.location.href = "index.html";
-
-        }
-
-    }, 1000);
-
-}
-
-["mousemove","keydown","click","scroll","touchstart"]
-.forEach(function(eventName) {
-
-    document.addEventListener(eventName, resetTimer);
-
-});
-
-updateTimer();
-startTimer();

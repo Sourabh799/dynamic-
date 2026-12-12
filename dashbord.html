@@ -55,7 +55,6 @@
 
 </header>
 
-
 <!-- DASHBOARD -->
 <div class="dashboard">
 
@@ -89,10 +88,100 @@
 
     <!-- MAIN CONTENT -->
     <main class="main-content" aria-label="Dashboard content">
+        <section class="hero-slider" id="heroSlider" aria-label="Garden highlights"
+                 aria-roledescription="carousel">
+            <article class="hero-slide" aria-roledescription="slide" aria-label="1 of 3">
+                <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+                     alt="Lush green plants growing in a garden">
+                <div class="hero-slide-caption">
+                    <h1>Grow a greener tomorrow</h1>
+                    <p>Keep your garden projects organized in one place.</p>
+                </div>
+            </article>
+            <article class="hero-slide" aria-roledescription="slide" aria-label="2 of 3" hidden>
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+                     alt="Colorful flowers blooming in a garden">
+                <div class="hero-slide-caption">
+                    <h1>Make room for new growth</h1>
+                    <p>Capture and share the progress of every season.</p>
+                </div>
+            </article>
+            <article class="hero-slide" aria-roledescription="slide" aria-label="3 of 3" hidden>
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+                     alt="Sunlight shining through a green forest">
+                <div class="hero-slide-caption">
+                    <h1>Find inspiration outdoors</h1>
+                    <p>Your Green Garden workspace, ready to explore.</p>
+                </div>
+            </article>
+            <button class="hero-slider-control hero-slider-previous" type="button"
+                    aria-label="Previous slide">‹</button>
+            <button class="hero-slider-control hero-slider-next" type="button"
+                    aria-label="Next slide">›</button>
+            <div class="hero-slider-dots" aria-label="Choose a slide">
+                <button type="button" class="active" aria-label="Show slide 1" aria-current="true"></button>
+                <button type="button" aria-label="Show slide 2"></button>
+                <button type="button" aria-label="Show slide 3"></button>
+            </div>
+        </section>
+        <section class="cards numbered-cards" aria-label="Numbered cards">
+            <article class="numbered-card media-summary-card photos-summary-card">
+                <div class="summary-card-title">
+                    <span class="summary-card-number">1</span>
+                    <h2 aria-label="Photos Files">𝓟𝓱𝓸𝓽𝓸𝓼 𝓕𝓲𝓵𝓮𝓼</h2>
+                </div>
+                <p class="media-count" id="photosCount" aria-label="0 photos uploaded">
+                    0 𝓹𝓱𝓸𝓽𝓸𝓼 𝓾𝓹𝓵𝓸𝓪𝓭𝓮𝓭
+                </p>
+                <div class="latest-upload">
+                    <p><strong aria-label="Latest upload">𝓛𝓪𝓽𝓮𝓼𝓽 𝓾𝓹𝓵𝓸𝓪𝓭</strong>
+                        <span id="latestPhotoName" aria-label="No uploads yet">
+                            𝓝𝓸 𝓾𝓹𝓵𝓸𝓪𝓭𝓼 𝔂𝓮𝓽
+                        </span>
+                    </p>
+                </div>
+            </article>
+            <article class="numbered-card media-summary-card">
+                <div class="summary-card-title">
+                    <span class="summary-card-number">2</span>
+                    <h2 aria-label="Videos Files">𝓥𝓲𝓭𝓮𝓸𝓼 𝓕𝓲𝓵𝓮𝓼</h2>
+                </div>
+                <p class="media-count" id="videosCount" aria-label="0 videos uploaded">
+                    0 𝓿𝓲𝓭𝓮𝓸𝓼 𝓾𝓹𝓵𝓸𝓪𝓭𝓮𝓭
+                </p>
+                <div class="latest-upload">
+                    <p><strong aria-label="Latest upload">𝓛𝓪𝓽𝓮𝓼𝓽 𝓾𝓹𝓵𝓸𝓪𝓭</strong>
+                        <span id="latestVideoName" aria-label="No uploads yet">
+                            𝓝𝓸 𝓾𝓹𝓵𝓸𝓪𝓭𝓼 𝔂𝓮𝓽
+                        </span>
+                    </p>
+                </div>
+            </article>
+            <article class="numbered-card media-summary-card">
+                <div class="summary-card-title">
+                    <span class="summary-card-number">3</span>
+                    <h2 aria-label="Music Files">𝓜𝓾𝓼𝓲𝓬 𝓕𝓲𝓵𝓮𝓼</h2>
+                </div>
+                <p class="media-count" id="musicCount" aria-label="0 music files uploaded">
+                    0 𝓶𝓾𝓼𝓲𝓬 𝓯𝓲𝓵𝓮𝓼 𝓾𝓹𝓵𝓸𝓪𝓭𝓮𝓭
+                </p>
+                <div class="latest-upload">
+                    <p><strong aria-label="Latest upload">𝓛𝓪𝓽𝓮𝓼𝓽 𝓾𝓹𝓵𝓸𝓪𝓭</strong>
+                        <span id="latestMusicName" aria-label="No uploads yet">
+                            𝓝𝓸 𝓾𝓹𝓵𝓸𝓪𝓭𝓼 𝔂𝓮𝓽
+                        </span>
+                    </p>
+                </div>
+            </article>
+            <article class="numbered-card"><h2>4</h2></article>
+        </section>
         <div class="photo-gallery" id="uploadedPhotos" aria-label="Uploaded photos" hidden></div>
     </main>
 
 </div>
+
+<input type="file" id="videoFilesInput" accept="video/*" multiple hidden>
+<input type="file" id="musicFilesInput" accept="audio/*" multiple hidden>
 
 <div class="photo-upload-modal" id="photoUploadModal" hidden>
     <section class="photo-upload-dialog" role="dialog" aria-modal="true"
